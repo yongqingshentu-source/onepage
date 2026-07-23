@@ -2,6 +2,7 @@ import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { portfolioContent } from '../../content/portfolio'
 import { useActiveSection } from '../../hooks/useActiveSection'
+import { scrollToSection } from '../../utils/scroll'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -13,7 +14,7 @@ export default function Header() {
       {open ? <X /> : <Menu />}
     </button>
     <nav id="main-navigation" className={open ? 'nav open' : 'nav'} aria-label="主导航">
-      {portfolioContent.navigation.map((item) => <a key={item.target} href={`#${item.target}`} aria-current={active === item.target ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}
+      {portfolioContent.navigation.map((item) => <a key={item.target} href={`#${item.target}`} aria-current={active === item.target ? 'page' : undefined} onClick={(event) => { scrollToSection(event, item.target); setOpen(false) }}>{item.label}</a>)}
     </nav>
   </header>
 }
